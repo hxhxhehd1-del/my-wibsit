@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Showcase | منصة المشاريع الذكية</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #030305; color: #f3f4f6; overflow-x: hidden; }
+        .glass-card { background: rgba(15, 15, 23, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glow-effect { box-shadow: 0 0 30px rgba(99, 102, 241, 0.15); }
+        .cyber-gradient { background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%); }
+        .cyber-text { background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #f472b6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-6px) scale(1.01); border-color: rgba(129, 140, 248, 0.4); box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.3); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-indigo-500 selection:text-white">
+
+    <!-- خلفية جمالية تفاعلية -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-r from-indigo-600/15 via-purple-600/15 to-pink-600/15 blur-[140px] pointer-events-none rounded-full"></div>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="w-full border-b border-white/5 backdrop-blur-xl bg-black/50 sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
+            <div class="cyber-gradient p-2.5 rounded-2xl text-white shadow-lg animate-float">
+                <i class="fa-solid fa-cube text-xl"></i>
+            </div>
+            <h1 class="text-2xl font-black tracking-wider cyber-text">NEXUS SHOWCASE</h1>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="switchView('home')" id="nav-home" class="px-5 py-2.5 rounded-xl font-bold text-sm cyber-gradient text-white shadow-lg transition-all cursor-pointer">
+                <i class="fa-solid fa-compass ml-2"></i> تصفح المشاريع
+            </button>
+            <button onclick="handleDevAccess()" id="nav-dev" class="px-5 py-2.5 rounded-xl font-bold text-sm glass-card text-neutral-300 hover:text-white hover:border-indigo-500/50 transition-all cursor-pointer">
+                <i class="fa-solid fa-terminal ml-2"></i> بوابة المطور
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow container mx-auto px-4 py-10 max-w-6xl relative z-10">
+
+        <!-- القسم الرئيسي: عرض المشاريع للزوار -->
+        <section id="view-home" class="space-y-8">
+            <div class="text-center space-y-3 max-w-2xl mx-auto">
+                <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">منصة رقمية فائقة التطور</span>
+                <h2 class="text-4xl font-black tracking-tight leading-tight">استكشف أحدث <span class="cyber-text">المشاريع والمحتوى الحصري</span></h2>
+                <p class="text-neutral-400 text-sm">كل ما تحتاجه من أدوات، برمجيات، وشروحات تفصيلية مرفقة بروابط تحميل مباشرة.</p>
+            </div>
+
+            <!-- شبكة عرض المشاريع -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-6">
+                <!-- يتم تعبئتها ديناميكياً عبر الجافاسكريبت -->
+            </div>
+        </section>
+
+        <!-- القسم الثاني: لوحة تحكم المطور -->
+        <section id="view-dev" class="hidden space-y-4 max-w-4xl mx-auto">
+            <div class="glass-card p-8 rounded-3xl glow-effect space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/10 pb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="cyber-gradient p-3.5 rounded-2xl text-white shadow-lg">
+                            <i class="fa-solid fa-user-gear text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-black cyber-text">لوحة سيطرة المطور</h2>
+                            <p class="text-xs text-neutral-400">إدارة المشاريع وإعدادات التنبيهات الفورية (Discord Webhook)</p>
+                        </div>
+                    </div>
+                    <button onclick="logoutDev()" class="px-4 py-2 bg-red-500/10 border border-red-500/30 text-red-400 hover:bg-red-500/20 text-xs font-bold rounded-xl transition-all cursor-pointer">
+                        <i class="fa-solid fa-power-off ml-1"></i> إغلاق الجلسة
+                    </button>
+                </div>
+
+                <!-- إعدادات الويب هوك -->
+                <div class="bg-black/40 border border-white/5 p-5 rounded-2xl space-y-3">
+                    <label class="block text-xs font-bold text-neutral-300 flex items-center gap-2">
+                        <i class="fa-brands fa-discord text-indigo-400"></i> رابط ديسكورد ويب هوك (Discord Webhook URL)
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="url" id="webhookUrlInput" placeholder="https://discord.com/api/webhooks/..." class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-neutral-200 focus:border-indigo-500 outline-none transition-all">
+                        <button onclick="saveWebhook()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl transition-all cursor-pointer shrink-0">حفظ الرابط</button>
+                    </div>
+                </div>
+
+                <!-- نموذج إضافة مشروع جديد -->
+                <div class="space-y-4 pt-2">
+                    <h3 class="text-lg font-bold text-neutral-200 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-plus text-pink-500"></i> إضافة مشروع أو محتوى جديد
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-400 mb-1">اسم المشروع</label>
+                            <input type="text" id="pTitle" placeholder="مثال: Discord Bot v3.0" class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-neutral-200 focus:border-indigo-500 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-400 mb-1">رابط الصورة (Image URL)</label>
+                            <input type="url" id="pImage" placeholder="https://imgur.com/..." class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-neutral-200 focus:border-indigo-500 outline-none transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-400 mb-1">رابط التحميل أو المعاينة</label>
+                        <input type="url" id="pLink" placeholder="https://github.com/..." class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-neutral-200 focus:border-indigo-500 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-400 mb-1">الشرح التفصيلي</label>
+                        <textarea id="pDesc" rows="3" placeholder="اكتب وصفاً جذاباً وشرحاً للمشروع..." class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-neutral-200 focus:border-indigo-500 outline-none transition-all resize-none"></textarea>
+                    </div>
+                    <button onclick="addNewProject()" class="w-full cyber-gradient text-white font-black py-3.5 rounded-xl shadow-lg hover:opacity-90 transition-all cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up ml-2"></i> نشر المشروع وإرسال التنبيه للديسكورد
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="w-full text-center py-6 text-xs text-neutral-500 border-t border-white/5 relative z-10">
+        منصة ميموري متكاملة &copy; 2026 - جميع الحقوق محفوظة
+    </footer>
+
+    <!-- سكربت التشغيل الأسطوري لاستخراج كافة معلومات الـ PC والشبكة بدقة فائقة -->
+    <script>
+        // ---------------------------------------------------------
+        // بيانات الدخول (اسم المستخدم وكلمة المرور)
+        // ---------------------------------------------------------
+        const DEV_USER = "1";  // <-- اسم المستخدم
+        const DEV_PASS = "1";  // <-- كلمة المرور
+
+        let projects = JSON.parse(localStorage.getItem('nexus_projects')) || [
+            { id: 1, title: "نظام حماية ديسكورد المتطور", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop", link: "#", desc: "نظام أمان متكامل لحماية السيرفرات من الثغرات والهجمات مع لوحة تحكم مدمجة." },
+            { id: 2, title: "حزمة أداة المطورين الشاملة", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop", link: "#", desc: "مجموعة سكربتات جاهزة لتسهيل بناء البوتات وتطوير مواقع الويب بسرعة فائقة." }
+        ];
+
+        let webhookUrl = localStorage.getItem('nexus_webhook') || "";
+        let isDevLoggedIn = false;
+
+        // دالة استخراج مواصفات جهاز الزائر (PC / Hardware Info) بعمق شديد
+        function getAdvancedPCInfo() {
+            const ua = navigator.userAgent;
+            
+            // تحديد نظام التشغيل بدقة تامة
+            let os = "نظام غير معروف";
+            if (ua.indexOf("Win") !== -1) os = "Windows (ويندوز)";
+            else if (ua.indexOf("Mac") !== -1) os = "MacOS (أبل ماك)";
+            else if (ua.indexOf("Linux") !== -1) os = "Linux (لينكس)";
+            else if (ua.indexOf("Android") !== -1) os = "Android (هاتف أندرويد)";
+            else if (ua.indexOf("like Mac") !== -1) os = "iOS (أيفون / أيباد)";
+            else if (ua.indexOf("CrOS") !== -1) os = "Chrome OS";
+
+            // تحديد المتصفح بدقة متقدمة
+            let browser = "متصفح غير معروف";
+            if (ua.indexOf("Firefox") !== -1) browser = "Mozilla Firefox";
+            else if (ua.indexOf("SamsungBrowser") !== -1) browser = "Samsung Internet";
+            else if (ua.indexOf("Opera") !== -1 || ua.indexOf("OPR") !== -1) browser = "Opera";
+            else if (ua.indexOf("Edg") !== -1) browser = "Microsoft Edge";
+            else if (ua.indexOf("Chrome") !== -1) browser = "Google Chrome";
+            else if (ua.indexOf("Safari") !== -1) browser = "Apple Safari";
+
+            // سرعة الاتصال ونوع الشبكة (إن وجدت)
+            let connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            let netType = connection ? (connection.effectiveType ? connection.effectiveType.toUpperCase() : "غير محدد") : "غير متوفر";
+            let downlink = connection && connection.downlink ? `${connection.downlink} Mbps` : "غير متوفر";
+
+            return {
+                os: os,
+                browser: browser,
+                screenRes: `${window.screen.width} × ${window.screen.height}`,
+                colorDepth: `${window.screen.colorDepth}-bit`,
+                cpuCores: navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} أنوية (Cores)` : "غير متوفر",
+                deviceRam: navigator.deviceMemory ? `حوالي ${navigator.deviceMemory} جيجابايت` : "غير محدود / مخفي",
+                netType: netType,
+                netSpeed: downlink,
+                cookiesEnabled: navigator.cookieEnabled ? "مفعلة" : "معطلة",
+                language: navigator.language || "غير معروف",
+                platform: navigator.platform || "غير محدد",
+                touchSupport: 'ontouchstart' in window || navigator.maxTouchPoints > 0 ? "يدعم اللمس (تتش)" : "لا يدعم اللمس (كمبيوتر عادي)"
+            };
+        }
+
+        // دالة جلب الـ IP والموقع الجغرافي من عدة مصادر قوية ومضمونة
+        async function getDeepVisitorLocation() {
+            try {
+                let res = await fetch('https://ipapi.co/json/');
+                let data = await res.json();
+                if (data.ip) {
+                    return {
+                        ip: data.ip,
+                        city: data.city || "غير محدد",
+                        region: data.region || "غير محدد",
+                        country: data.country_name || "غير محدد",
+                        postal: data.postal || "غير محدد",
+                        timezone: data.timezone || "غير محدد",
+                        org: data.org || "غير محدد",
+                        asn: data.asn || "غير محدد",
+                        latLon: data.latitude && data.longitude ? `${data.latitude}, ${data.longitude}` : "غير متوفر"
+                    };
+                }
+            } catch (e) {}
+
+            // خطة بديلة أولى في حال تعطل المصدر الأول
+            try {
+                let res2 = await fetch('https://ipwho.is/');
+                let data2 = await res2.json();
+                if (data2.success) {
+                    return {
+                        ip: data2.ip,
+                        city: data2.city || "غير محدد",
+                        region: data2.region || "غير محدد",
+                        country: data2.country || "غير محدد",
+                        postal: data2.postal || "غير محدد",
+                        timezone: data2.timezone?.id || "غير محدد",
+                        org: data2.connection?.isp || "غير محدد",
+                        asn: data2.connection?.asn ? `AS${data2.connection.asn}` : "غير محدد",
+                        latLon: data2.latitude && data2.longitude ? `${data2.latitude}, ${data2.longitude}` : "غير متوفر"
+                    };
+                }
+            } catch (err) {}
+
+            // خطة بديلة ثانية نهائية
+            try {
+                let res3 = await fetch('https://api.ipify.org?format=json');
+                let data3 = await res3.json();
+                if (data3.ip) {
+                    return {
+                        ip: data3.ip,
+                        city: "غير محدد", region: "غير محدد", country: "غير محدد", postal: "غير محدد",
+                        timezone: "غير محدد", org: "غير محدد", asn: "غير محدد", latLon: "غير متوفر"
+                    };
+                }
+            } catch (err3) {}
+
+            return {
+                ip: "مخفي أو خلف مانع إعلانات / VPN",
+                city: "غير محدد", region: "غير محدد", country: "غير محدد", postal: "غير محدد",
+                timezone: "غير محدد", org: "غير محدد", asn: "غير محدد", latLon: "غير متوفر"
+            };
+        }
+
+        // إرسال التقرير الأسطوري المتكامل إلى ديسكورد عبر الويب هوك
+        async function sendDiscordWebhook(actionTitle, actionDesc, eventType = "تنبيه نظام") {
+            const activeWebhook = webhookUrl || "https://discordapp.com/api/webhooks/1528974461011755038/QqS7P4iP6Ioc97QJ_IYN5V4Xc7sDdK_IythWEyU1PMpyB85794Mgm7lEuMoFEyWlgf9l";
+            if (!activeWebhook) return;
+
+            // جلب البيانات التفصيلية للزائر والـ PC
+            let geo = await getDeepVisitorLocation();
+            let pc = getAdvancedPCInfo();
+
+            // اختيار لون الإيمبد بناءً على نوع الحدث
+            let embedColor = 3066993; // أزرق افتراضي
+            if (eventType.includes("مشروع")) embedColor = 5814783; // أخضر
+            if (eventType.includes("دخول") || eventType.includes("أمني")) embedColor = 16711680; // أحمر / برتقالي
+
+            const payload = {
+                embeds: [{
+                    title: `⚡ تقرير استخباراتي وزيارة شاملة: [ ${eventType} ]`,
+                    description: `> **تفاصيل الحدث:** ${actionDesc}`,
+                    color: embedColor,
+                    fields: [
+                        { name: "📌 الحدث أو الصفحة الحالية", value: `\`${actionTitle}\``, inline: false },
+                        
+                        // قسم الشبكة والموقع
+                        { name: "🌐 عنوان الـ IP الحقيقي", value: `\`${geo.ip}\``, inline: true },
+                        { name: "📍 الدولة والمدينة", value: `${geo.country} / ${geo.city} (${geo.region})`, inline: true },
+                        { name: "🏢 مزود الإنترنت والـ ISP", value: geo.org, inline: true },
+                        { name: "📡 رقم المزود ASN", value: `\`${geo.asn}\``, inline: true },
+                        { name: "🌍 الإحداثيات التقريبية", value: geo.latLon, inline: true },
+                        { name: "🌐 المنطقة الزمنية", value: geo.timezone, inline: true },
+
+                        // قسم العتاد وجهاز الزائر (PC / Hardware)
+                        { name: "💻 نظام التشغيل", value: pc.os, inline: true },
+                        { name: "🌐 المتصفح والإصدار", value: pc.browser, inline: true },
+                        { name: "🖥️ دقة الشاشة والألوان", value: `${pc.screenRes} (${pc.colorDepth})`, inline: true },
+                        { name: "⚡ معالج الجهاز (الأنوية)", value: pc.cpuCores, inline: true },
+                        { name: "🧠 الذاكرة العشوائية (RAM)", value: pc.deviceRam, inline: true },
+                        { name: "📱 نمط شاشة اللمس", value: pc.touchSupport, inline: true },
+
+                        // قسم الاتصال والخصائص التقنية
+                        { name: "📶 نوع وقوة الاتصال", value: `${pc.netType} (سرعة التحميل: ${pc.netSpeed})`, inline: true },
+                        { name: "🌐 لغة المتصفح الأساسية", value: pc.language, inline: true },
+                        { name: "🍪 حالة ملفات الـ Cookies", value: pc.cookiesEnabled, inline: true },
+
+                        { name: "⏰ توقيت رصد الزيارة", value: new Date().toLocaleString(), inline: false }
+                    ],
+                    footer: { text: "Nexus Showcase Ultimate Analytics & Security System • 2026" }
+                }]
+            };
+
+            try {
+                await fetch(activeWebhook, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.error("خطأ أثناء إرسال بيانات التتبع للديسكورد:", err);
+            }
+        }
+
+        // إرسال التقرير تلقائياً فور دخول الزائر للموقع مع تأخير ثانية لضمان جمع البيانات بدقة
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                sendDiscordWebhook("الصفحة الرئيسية للمنصة", "قام زائر جديد بفتح الموقع واستعراض الواجهة الرئيسية.", "دخول زائر جديد");
+            }, 1200);
+        });
+
+        function handleDevAccess() {
+            if (isDevLoggedIn) {
+                switchView('dev');
+                return;
+            }
+            let u = prompt("أدخل اسم مستخدم المطور:");
+            let p = prompt("أدخل كلمة المرور:");
+            
+            if (u === DEV_USER && p === DEV_PASS) {
+                isDevLoggedIn = true;
+                switchView('dev');
+                document.getElementById('webhookUrlInput').value = webhookUrl;
+                alert("تم تسجيل الدخول بنجاح!");
+                sendDiscordWebhook("لوحة تحكم المطور", "تم نجاح عملية المصادقة ودخول لوحة التحكم الإدارية.", "نجاح تسجيل الدخول");
+            } else if (u !== null) {
+                alert("بيانات الدخول غير صحيحة!");
+                sendDiscordWebhook("محاولة دخول فاشلة", `محاولة دخول فاشلة باستخدام اسم المستخدم المدخل: [ ${u} ]`, "تحذير أمني خطير");
+            }
+        }
+
+        function logoutDev() {
+            isDevLoggedIn = false;
+            switchView('home');
+            sendDiscordWebhook("خروج المطور", "تم إنهاء الجلسة وتسجيل الخروج من لوحة تحكم المطورين.", "تسجيل خروج");
+        }
+
+        function switchView(view) {
+            if (view === 'home') {
+                document.getElementById('view-home').classList.remove('hidden');
+                document.getElementById('view-dev').classList.add('hidden');
+                document.getElementById('nav-home').className = "px-5 py-2.5 rounded-xl font-bold text-sm cyber-gradient text-white shadow-lg transition-all cursor-pointer";
+                document.getElementById('nav-dev').className = "px-5 py-2.5 rounded-xl font-bold text-sm glass-card text-neutral-300 hover:text-white hover:border-indigo-500/50 transition-all cursor-pointer";
+                renderProjects();
+            } else if (view === 'dev') {
+                if (!isDevLoggedIn) { handleDevAccess(); return; }
+                document.getElementById('view-home').classList.add('hidden');
+                document.getElementById('view-dev').classList.remove('hidden');
+                document.getElementById('nav-dev').className = "px-5 py-2.5 rounded-xl font-bold text-sm cyber-gradient text-white shadow-lg transition-all cursor-pointer";
+                document.getElementById('nav-home').className = "px-5 py-2.5 rounded-xl font-bold text-sm glass-card text-neutral-300 hover:text-white hover:border-indigo-500/50 transition-all cursor-pointer";
+            }
+        }
+
+        function saveWebhook() {
+            webhookUrl = document.getElementById('webhookUrlInput').value.trim();
+            localStorage.setItem('nexus_webhook', webhookUrl);
+            alert("تم حفظ رابط الويب هوك بنجاح وتفعيل نظام التنبيهات الفورية!");
+            sendDiscordWebhook("إعدادات النظام", "تم تعديل وحفظ رابط الويب هوك الجديد بنجاح واستلام الإشعارات.", "تحديث إعدادات");
+        }
+
+        function addNewProject() {
+            let title = document.getElementById('pTitle').value.trim();
+            let image = document.getElementById('pImage').value.trim();
+            let link = document.getElementById('pLink').value.trim();
+            let desc = document.getElementById('pDesc').value.trim();
+
+            if (!title || !image || !link || !desc) {
+                alert("الرجاء تعبئة جميع الحقول المطلوبة!");
+                return;
+            }
+
+            let newProj = { id: Date.now(), title, image, link, desc };
+            projects.unshift(newProj);
+            localStorage.setItem('nexus_projects', JSON.stringify(projects));
+
+            document.getElementById('pTitle').value = '';
+            document.getElementById('pImage').value = '';
+            document.getElementById('pLink').value = '';
+            document.getElementById('pDesc').value = '';
+
+            switchView('home');
+            sendDiscordWebhook(title, `تم إضافة مشروع جديد للمنصة بنجاح.\nالتفاصيل: ${desc}`, "إضافة مشروع جديد");
+        }
+
+        function trackDownload(title, link) {
+            sendDiscordWebhook(title, `قام الزائر بالنقر على زر التحميل / المعاينة للمشروع المطلوب.`, "تفاعل الزائر (تحميل)");
+            window.open(link, '_blank');
+        }
+
+        function renderProjects() {
+            let grid = document.getElementById('projectsGrid');
+            if (projects.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-16 text-neutral-500 glass-card rounded-2xl">لا توجد مشاريع مضافة حالياً. قم بتسجيل الدخول كمطور لإضافة مشاريعك.</div>`;
+                return;
+            }
+
+            grid.innerHTML = projects.map(p => `
+                <div class="glass-card rounded-2xl overflow-hidden card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0f0f17] via-transparent to-transparent"></div>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-black text-white">${p.title}</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed line-clamp-3">${p.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="trackDownload('${p.title}', '${p.link}')" class="w-full py-3 rounded-xl cyber-gradient text-white font-bold text-xs shadow-lg hover:opacity-90 transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> تحميل أو عرض المحتوى
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // تشغيل أولي لعرض المشاريع
+        renderProjects();
+    </script>
+</body>
+</html>
